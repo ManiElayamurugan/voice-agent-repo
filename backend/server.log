@@ -1,0 +1,135 @@
+INFO:     Started server process [6780]
+INFO:     Waiting for application startup.
+2026-11-12 15:49:09,881 INFO app.stt: Loading speech recogniser for English: base…
+2026-11-12 15:49:10,217 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-base/revision/main "HTTP/1.1 200 OK"
+2026-11-12 15:49:10,672 INFO app.stt: Loading speech recogniser for Tamil: vasista22/whisper-tamil-small…
+2026-11-12 15:49:11,117 INFO app.stt: Loading speech recogniser for Hindi: vasista22/whisper-hindi-small…
+2026-11-12 15:49:11,822 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-tiny/revision/main "HTTP/1.1 200 OK"
+2026-11-12 15:49:12,087 INFO app.translate: Loading NLLB-200 (CTranslate2 int8)…
+[transformers] The tokenizer you are loading from 'C:\Voice-agent\backend\models\nllb-200-distilled-600M-ct2-int8' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+2026-11-12 15:49:14,826 INFO app.tts: Loading Piper voice en_US-hfc_male-medium…
+2026-11-12 15:49:19,553 INFO app.tts: Loading Piper voice en_US-hfc_female-medium…
+2026-11-12 15:49:22,986 INFO app.tts: Loading MMS-TTS facebook/mms-tts-tam (ONNX Runtime)…
+2026-11-12 15:49:28,096 INFO app.tts: Loading Piper voice hi_IN-pratham-medium…
+2026-11-12 15:49:32,765 INFO app.tts: Loading Piper voice hi_IN-priyamvada-medium…
+C:\Voice-agent\backend\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-11-12 15:49:37,467 INFO app.clone: Loading OpenVoice v2 tone-colour converter…
+C:\Voice-agent\backend\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+2026-11-12 15:49:42,078 INFO app.pipeline: All models loaded in 32.2s
+2026-11-12 15:49:42,078 INFO linguabridge: LinguaBridge ready on ws://127.0.0.1:8765/ws
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53867 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:49:58,258 INFO linguabridge: #4 ta->en female(172.3 Hz) | {'voice': 13, 'lid': 40, 'stt': 634, 'translate': 382} tts=106 x1.00 | total 1177 ms | Today I'll work in a payroll unit.
+2026-11-12 15:50:02,825 INFO linguabridge: #5 ta->en male(130.9 Hz) | {'voice': 14, 'lid': 37, 'stt': 677, 'translate': 268} tts=105 x1.00 | total 1102 ms | Send your comments by tomorrow evening
+2026-11-12 15:50:07,657 INFO linguabridge: #6 ta->en male(143.9 Hz) | {'voice': 15, 'lid': 39, 'stt': 687, 'translate': 257} tts=89 x1.00 | total 1089 ms | We need to discuss customer feedback.
+2026-11-12 15:50:11,987 INFO linguabridge: #7 hi->en male(101.0 Hz) | {'voice': 13, 'lid': 32, 'stt': 649, 'translate': 314} tts=93 x1.04 | total 1102 ms | Today I will be working on the payment module
+2026-11-12 15:50:15,432 INFO linguabridge: #8 hi->en male(110.6 Hz) | {'voice': 35, 'lid': 44, 'stt': 634, 'translate': 285} tts=104 x1.00 | total 1105 ms | Please send your reply by tomorrow evening
+2026-11-12 15:50:18,333 INFO linguabridge: #9 hi->en male(102.2 Hz) | {'voice': 18, 'lid': 33, 'stt': 577, 'translate': 232} tts=88 x1.00 | total 948 ms | Let us discuss customer feedback
+2026-11-12 15:50:18,971 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53882 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:50:22,764 INFO linguabridge: #1 en->ta male(100.1 Hz) | {'voice': 9, 'lid': 28, 'stt': 114, 'translate': 276} tts=716 x1.30 | total 1146 ms | அனைவரும் என்னை தெளிவாகக் கேட்க முடியுமா?
+2026-11-12 15:50:24,746 INFO linguabridge: #2 en->ta male(95.0 Hz) | {'voice': 8, 'lid': 34, 'stt': 107, 'translate': 256} tts=433 x1.30 | total 839 ms | கூட்டத்தை ஆரம்பிக்கலாம்.
+2026-11-12 15:50:29,904 INFO linguabridge: #3 en->ta male(86.0 Hz) | {'voice': 14, 'lid': 45, 'stt': 191, 'translate': 494} tts=1161 x1.30 | total 1907 ms | வாடிக்கையாளர் கருத்து மற்றும் புதிய வடிவமைப்பு பற்
+2026-11-12 15:50:48,512 INFO linguabridge: #7 hi->ta male(101.0 Hz) | {'voice': 13, 'lid': 32, 'stt': 656, 'translate': 399} tts=656 x1.27 | total 1757 ms | இன்று நான் கட்டண மொஜுவல் வேலை செய்வேன்
+2026-11-12 15:50:51,938 INFO linguabridge: #8 hi->ta male(110.6 Hz) | {'voice': 15, 'lid': 35, 'stt': 612, 'translate': 369} tts=687 x1.30 | total 1720 ms | தயவு செய்து நாளை மாலை வரை உங்கள் பதில் அனுப்பவும்
+2026-11-12 15:50:55,094 INFO linguabridge: #9 hi->ta male(102.2 Hz) | {'voice': 16, 'lid': 52, 'stt': 640, 'translate': 401} tts=666 x1.30 | total 1777 ms | எங்களுக்கு வாடிக்கையாளர் எதிர்வினை விவாதிக்க
+2026-11-12 15:50:55,126 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53887 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:51:00,811 INFO linguabridge: #1 ta->en male(103.0 Hz) | {'voice': 12, 'lid': 36, 'stt': 693, 'translate': 395} tts=93 x1.00 | total 1230 ms | Today I'll work in a payroll unit.
+2026-11-12 15:51:02,787 INFO linguabridge: #2 ta->en male(82.0 Hz) | {'voice': 21, 'lid': 42, 'stt': 358, 'translate': 149} tts=57 x1.00 | total 629 ms | By tomorrow evening
+2026-11-12 15:51:04,891 INFO linguabridge: #3 ta->en male(77.6 Hz) | {'voice': 12, 'lid': 33, 'stt': 480, 'translate': 181} tts=65 x1.00 | total 772 ms | Send your comment
+2026-11-12 15:51:09,870 INFO linguabridge: #4 ta->en male(83.4 Hz) | {'voice': 11, 'lid': 63, 'stt': 764, 'translate': 268} tts=85 x1.00 | total 1193 ms | We need to discuss customer feedback.
+2026-11-12 15:51:10,718 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53890 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:51:15,985 INFO linguabridge: #1 hi->en female(204.2 Hz) | {'voice': 15, 'lid': 32, 'stt': 653, 'translate': 419} tts=117 x1.14 | total 1237 ms | Today I will be working on the Bhattan module.
+2026-11-12 15:51:19,859 INFO linguabridge: #2 hi->en female(205.4 Hz) | {'voice': 16, 'lid': 41, 'stt': 726, 'translate': 292} tts=117 x1.00 | total 1193 ms | Please send your reply by tomorrow evening
+2026-11-12 15:51:23,760 INFO linguabridge: #3 hi->en female(197.6 Hz) | {'voice': 38, 'lid': 51, 'stt': 726, 'translate': 264} tts=114 x1.00 | total 1195 ms | We need to discuss customer feedback.
+2026-11-12 15:51:24,391 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53894 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:51:27,471 INFO linguabridge: #1 en->ta male(90.9 Hz) | {'voice': 6, 'lid': 41, 'stt': 104, 'translate': 203} tts=407 x1.30 | total 762 ms | அனைவருக்கும் காலை வணக்கம்.
+2026-11-12 15:51:31,061 INFO linguabridge: #2 en->ta male(92.1 Hz) | {'voice': 12, 'lid': 36, 'stt': 165, 'translate': 397} tts=573 x1.30 | total 1184 ms | நேற்று நான் உள்நுழைவு பக்கத்தை முடித்தேன்.
+2026-11-12 15:51:34,201 INFO linguabridge: #3 en->ta male(83.8 Hz) | {'voice': 15, 'lid': 33, 'stt': 151, 'translate': 394} tts=613 x1.30 | total 1207 ms | இன்று நான் கட்டண தொகுதி மீது வேலை செய்வேன்.
+2026-11-12 15:51:36,127 INFO linguabridge: #4 en->ta male(93.2 Hz) | {'voice': 7, 'lid': 45, 'stt': 117, 'translate': 292} tts=419 x1.30 | total 880 ms | நான் எந்த தடுப்பு இல்லை.
+2026-11-12 15:51:36,986 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53897 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:51:48,315 INFO app.stt: Short-window decode looked unreliable; using full window
+2026-11-12 15:51:48,315 INFO faster_whisper: Processing audio with duration 00:00.810
+2026-11-12 15:51:48,328 INFO faster_whisper: VAD filter removed 00:00.000 of audio
+2026-11-12 15:51:51,878 INFO linguabridge: #5 ta->en female(169.5 Hz) | {'voice': 15, 'lid': 35, 'stt': 550, 'translate': 355} tts=69 x1.00 | total 1027 ms | I'll work on the payroll.
+2026-11-12 15:51:54,108 INFO linguabridge: #6 ta->en male(139.0 Hz) | {'voice': 9, 'stt': 330, 'translate': 151} tts=47 x1.00 | total 539 ms | By tomorrow evening
+2026-11-12 15:51:56,147 INFO linguabridge: #7 ta->en male(128.1 Hz) | {'voice': 5, 'lid': 35, 'stt': 482, 'translate': 188} tts=51 x1.00 | total 763 ms | Send your comment
+2026-11-12 15:51:59,341 INFO linguabridge: #8 ta->en male(153.6 Hz) | {'voice': 9, 'lid': 50, 'stt': 498, 'translate': 134} tts=47 x1.00 | total 739 ms | Customer feedback
+2026-11-12 15:52:01,000 INFO linguabridge: #9 ta->en male(133.9 Hz) | {'voice': 5, 'lid': 46, 'stt': 429, 'translate': 181} tts=46 x1.00 | total 709 ms | We need to discuss
+2026-11-12 15:52:05,457 INFO linguabridge: #10 hi->en male(101.0 Hz) | {'voice': 13, 'lid': 46, 'stt': 613, 'translate': 318} tts=90 x1.00 | total 1083 ms | Today I work on the payment module.
+2026-11-12 15:52:08,793 INFO linguabridge: #11 hi->en male(110.6 Hz) | {'voice': 15, 'lid': 34, 'stt': 582, 'translate': 279} tts=87 x1.00 | total 998 ms | Please reply by tomorrow evening.
+2026-11-12 15:52:11,939 INFO linguabridge: #12 hi->en male(102.2 Hz) | {'voice': 12, 'lid': 31, 'stt': 587, 'translate': 255} tts=83 x1.00 | total 969 ms | Let us discuss customer feedback
+2026-11-12 15:52:12,896 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53901 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:52:16,284 INFO linguabridge: #1 en->ta male(99.8 Hz) | {'voice': 9, 'lid': 27, 'stt': 112, 'translate': 276} tts=668 x1.30 | total 1093 ms | அனைவரும் என்னை தெளிவாகக் கேட்க முடியுமா?
+2026-11-12 15:52:18,385 INFO linguabridge: #2 en->ta male(95.0 Hz) | {'voice': 6, 'lid': 53, 'stt': 107, 'translate': 269} tts=393 x1.30 | total 830 ms | கூட்டத்தை ஆரம்பிக்கலாம்.
+2026-11-12 15:52:23,531 INFO linguabridge: #3 en->ta male(85.9 Hz) | {'voice': 16, 'lid': 41, 'stt': 205, 'translate': 498} tts=1234 x1.30 | total 1996 ms | வாடிக்கையாளர் கருத்து மற்றும் புதிய வடிவமைப்பு பற்
+2026-11-12 15:52:24,143 INFO app.stt: Short-window decode looked unreliable; using full window
+2026-11-12 15:52:24,143 INFO faster_whisper: Processing audio with duration 00:00.810
+2026-11-12 15:52:24,148 INFO faster_whisper: VAD filter removed 00:00.000 of audio
+2026-11-12 15:52:26,977 INFO linguabridge: #4 en->ta female(203.2 Hz) | {'voice': 4, 'stt': 2626, 'translate': 146} tts=138 x1.00 | total 2914 ms | இந்து
+2026-11-12 15:52:42,050 INFO linguabridge: #10 hi->ta male(101.0 Hz) | {'voice': 13, 'lid': 39, 'stt': 590, 'translate': 443} tts=715 x1.30 | total 1802 ms | இன்று நான் பணம் செலுத்தும் மொஜுவல் வேலை செய்கிறேன்
+2026-11-12 15:52:45,651 INFO linguabridge: #11 hi->ta male(110.6 Hz) | {'voice': 16, 'lid': 40, 'stt': 615, 'translate': 475} tts=812 x1.30 | total 1959 ms | தயவுசெய்து நாளை மாலை வரை உங்கள் பதிலை அனுப்புங்கள்
+2026-11-12 15:52:48,326 INFO linguabridge: #12 hi->ta male(102.2 Hz) | {'voice': 15, 'lid': 34, 'stt': 625, 'translate': 335} tts=528 x1.30 | total 1539 ms | எங்களுக்கு வாடிக்கையாளர் கருத்து விவாதிக்க
+2026-11-12 15:52:48,717 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53904 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:52:54,039 INFO linguabridge: #1 ta->en male(103.0 Hz) | {'voice': 16, 'lid': 41, 'stt': 684, 'translate': 427} tts=87 x1.00 | total 1256 ms | Today I'll work in a payroll unit.
+2026-11-12 15:52:56,080 INFO linguabridge: #2 ta->en male(82.0 Hz) | {'voice': 4, 'lid': 43, 'stt': 386, 'translate': 152} tts=51 x1.00 | total 638 ms | By tomorrow evening
+2026-11-12 15:52:57,997 INFO linguabridge: #3 ta->en male(77.8 Hz) | {'voice': 5, 'lid': 33, 'stt': 450, 'translate': 180} tts=40 x1.00 | total 710 ms | Send your comment
+2026-11-12 15:53:01,290 INFO linguabridge: #4 ta->en male(86.7 Hz) | {'voice': 9, 'lid': 34, 'stt': 485, 'translate': 128} tts=45 x1.00 | total 701 ms | Customer feedback
+2026-11-12 15:53:02,889 INFO linguabridge: #5 ta->en male(79.8 Hz) | {'voice': 4, 'lid': 40, 'stt': 408, 'translate': 181} tts=46 x1.00 | total 680 ms | We need to discuss
+2026-11-12 15:53:04,221 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53908 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:53:08,032 INFO linguabridge: #1 hi->en female(221.1 Hz) | {'voice': 14, 'lid': 40, 'stt': 535, 'translate': 289} tts=96 x1.02 | total 977 ms | Today I 'm on the payment module
+2026-11-12 15:53:08,661 INFO linguabridge: #2 hi->en female(166.5 Hz) | {'voice': 7, 'lid': 72, 'stt': 323, 'translate': 181} tts=57 x1.00 | total 642 ms | I will work
+2026-11-12 15:53:10,841 INFO linguabridge: #3 hi->en female(230.1 Hz) | {'voice': 7, 'lid': 43, 'stt': 393, 'translate': 248} tts=90 x1.25 | total 782 ms | Crypya by yesterday evening
+2026-11-12 15:53:12,500 INFO linguabridge: #4 hi->en female(179.8 Hz) | {'voice': 5, 'lid': 36, 'stt': 431, 'translate': 147} tts=63 x1.00 | total 682 ms | Send your reply
+2026-11-12 15:53:15,301 INFO linguabridge: #5 hi->en female(199.2 Hz) | {'voice': 11, 'lid': 40, 'stt': 485, 'translate': 180} tts=81 x1.00 | total 798 ms | We get customer feedback
+2026-11-12 15:53:16,721 INFO linguabridge: #6 hi->en female(195.8 Hz) | {'voice': 5, 'lid': 36, 'stt': 365, 'translate': 152} tts=45 x1.00 | total 605 ms | to discuss
+2026-11-12 15:53:17,789 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53911 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:53:20,594 INFO linguabridge: #1 en->ta male(90.9 Hz) | {'voice': 8, 'lid': 24, 'stt': 115, 'translate': 208} tts=373 x1.30 | total 730 ms | அனைவருக்கும் காலை வணக்கம்.
+2026-11-12 15:53:24,099 INFO linguabridge: #2 en->ta male(92.1 Hz) | {'voice': 15, 'lid': 39, 'stt': 168, 'translate': 400} tts=576 x1.30 | total 1199 ms | நேற்று நான் உள்நுழைவு பக்கத்தை முடித்தேன்.
+2026-11-12 15:53:27,381 INFO linguabridge: #3 en->ta male(83.8 Hz) | {'voice': 15, 'lid': 36, 'stt': 174, 'translate': 405} tts=726 x1.30 | total 1359 ms | இன்று நான் கட்டண தொகுதி மீது வேலை செய்வேன்.
+2026-11-12 15:53:29,246 INFO linguabridge: #4 en->ta male(93.2 Hz) | {'voice': 9, 'lid': 32, 'stt': 110, 'translate': 281} tts=384 x1.30 | total 818 ms | நான் எந்த தடுப்பு இல்லை.
+2026-11-12 15:53:30,364 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53914 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:53:45,968 INFO linguabridge: #4 ta->en own-voice speaker 2 | {'voice': 13, 'lid': 40, 'stt': 656, 'translate': 371} tts=110 conv=275 | first audio 1489 ms | Today I'll work in a payroll unit.
+2026-11-12 15:53:50,438 INFO linguabridge: #5 ta->en own-voice speaker 2 | {'voice': 15, 'lid': 33, 'stt': 663, 'translate': 286} tts=91 conv=214 | first audio 1321 ms | Send your comments by tomorrow evening
+2026-11-12 15:53:55,143 INFO linguabridge: #6 ta->en own-voice speaker 2 | {'voice': 17, 'lid': 35, 'stt': 724, 'translate': 259} tts=98 conv=160 | first audio 1315 ms | We need to discuss customer feedback.
+2026-11-12 15:53:59,561 INFO linguabridge: #7 hi->en own-voice speaker 3 | {'voice': 18, 'lid': 37, 'stt': 620, 'translate': 307} tts=101 conv=243 | first audio 1347 ms | Today I will be working on the payment module
+2026-11-12 15:54:02,991 INFO linguabridge: #8 hi->en own-voice speaker 3 | {'voice': 37, 'lid': 34, 'stt': 596, 'translate': 280} tts=101 conv=256 | first audio 1320 ms | Please send your reply by tomorrow evening
+2026-11-12 15:54:06,004 INFO linguabridge: #9 hi->en own-voice speaker 3 | {'voice': 16, 'lid': 70, 'stt': 574, 'translate': 249} tts=84 conv=183 | first audio 1194 ms | Let us discuss customer feedback
+2026-11-12 15:54:06,452 INFO linguabridge: Session closed
+INFO:     127.0.0.1:53917 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-12 15:54:09,693 INFO linguabridge: #1 en->ta own-voice speaker 1 | {'voice': 6, 'lid': 31, 'stt': 102, 'translate': 204} tts=386 conv=169 | first audio 907 ms | அனைவருக்கும் காலை வணக்கம்.
+2026-11-12 15:54:13,257 INFO linguabridge: #2 en->ta own-voice speaker 1 | {'voice': 16, 'lid': 35, 'stt': 157, 'translate': 395} tts=545 conv=147 | first audio 1309 ms | நேற்று நான் உள்நுழைவு பக்கத்தை முடித்தேன்.
+2026-11-12 15:54:16,602 INFO linguabridge: #3 en->ta own-voice speaker 1 | {'voice': 15, 'lid': 47, 'stt': 161, 'translate': 397} tts=664 conv=214 | first audio 1514 ms | இன்று நான் கட்டண தொகுதி மீது வேலை செய்வேன்.
+2026-11-12 15:54:18,505 INFO linguabridge: #4 en->ta own-voice speaker 1 | {'voice': 25, 'lid': 59, 'stt': 110, 'translate': 305} tts=408 conv=251 | first audio 1168 ms | நான் எந்த தடுப்பு இல்லை.
+2026-11-12 15:54:20,401 INFO linguabridge: #5 en->ta own-voice speaker 2 | {'voice': 14, 'stt': 91, 'translate': 177} tts=202 conv=299 | first audio 798 ms | வணக்கம் குழு.
+2026-11-12 15:54:23,641 INFO linguabridge: #6 en->ta own-voice speaker 2 | {'voice': 28, 'lid': 42, 'stt': 167, 'translate': 345} tts=414 conv=210 | first audio 1218 ms | நான் அரட்டையில் புதிய வடிவமைப்பு பகிர்ந்து.
+2026-11-12 15:54:26,997 INFO linguabridge: #7 en->ta own-voice speaker 2 | {'voice': 16, 'lid': 32, 'stt': 151, 'translate': 446} tts=572 conv=299 | first audio 1532 ms | தயவுசெய்து நாளைக்குள் உங்கள் கருத்துக்களைத் தெரிவி
+2026-11-12 15:54:28,824 INFO linguabridge: #8 en->ta own-voice speaker 2 | {'voice': 9, 'lid': 32, 'stt': 114, 'translate': 257} tts=275 conv=249 | first audio 947 ms | இன்று இணைந்ததற்கு நன்றி.
+2026-11-12 15:54:32,162 INFO linguabridge: #9 en->ta own-voice speaker 1 | {'voice': 9, 'lid': 27, 'stt': 123, 'translate': 287} tts=572 conv=218 | first audio 1249 ms | அனைவரும் என்னை தெளிவாகக் கேட்க முடியுமா?
+2026-11-12 15:54:34,206 INFO linguabridge: #10 en->ta own-voice speaker 1 | {'voice': 5, 'lid': 45, 'stt': 105, 'translate': 256} tts=394 conv=228 | first audio 1042 ms | கூட்டத்தை ஆரம்பிக்கலாம்.
+2026-11-12 15:54:39,243 INFO linguabridge: #11 en->ta own-voice speaker 1 | {'voice': 16, 'lid': 37, 'stt': 200, 'translate': 513} tts=1020 conv=154 | first audio 1955 ms | வாடிக்கையாளர் கருத்து மற்றும் புதிய வடிவமைப்பு பற்
+2026-11-12 15:54:40,468 INFO linguabridge: Session closed

@@ -1,0 +1,7 @@
+backend/.venv/
+backend/models/
+backend/out/
+__pycache__/
+.pytest_cache/
+extension/node_modules/
+extension/dist/

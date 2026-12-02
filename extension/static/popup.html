@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LinguaBridge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="24" height="24">
+    <div class="brand">
+      <h1>LinguaBridge</h1>
+      <p>Speak your language. Connect with the world.</p>
+    </div>
+    <span id="phase" class="pill idle">Idle</span>
+  </header>
+
+  <section class="tab-line" id="tabLine">This tab</section>
+
+  <section class="grid">
+    <label>You hear them in
+      <input id="targetFilter" type="search" placeholder="Search languages…" autocomplete="off">
+      <select id="target"></select>
+    </label>
+    <label>They speak
+      <input id="sourceFilter" type="search" placeholder="Search or leave Auto…" autocomplete="off">
+      <select id="source"></select>
+    </label>
+    <label class="span2">Latency
+      <select id="latency">
+        <option value="balanced">Balanced – translate each sentence after a pause</option>
+        <option value="low">Lowest – translate while the speaker is still talking</option>
+      </select>
+    </label>
+    <label class="span2">Translated voice
+      <select id="voice">
+        <option value="auto">Match speaker (male → male, female → female)</option>
+        <option value="male">Always male</option>
+        <option value="female">Always female</option>
+      </select>
+    </label>
+    <label class="check span2 experimental"><input id="ownVoice" type="checkbox">
+      <span>Speaker's own voice <em>experimental</em> – imitates each speaker's voice. Only with their consent.</span>
+    </label>
+    <div id="consent" class="consent span2" hidden>
+      <p>LinguaBridge will imitate the voice of each person speaking in this meeting, locally on this
+        computer, for your ears only. Continue only if the participants have agreed.</p>
+      <div class="consent-actions">
+        <button id="consentYes" class="primary small">They have agreed – enable</button>
+        <button id="consentNo" class="small">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button id="start" class="primary">▶ Start translation</button>
+    <button id="pause" hidden>❚❚ Pause (original audio)</button>
+    <button id="resume" class="primary" hidden>▶ Resume translation</button>
+    <button id="stop" class="danger" hidden>■ Stop</button>
+  </section>
+
+  <p id="message" class="message" hidden></p>
+
+  <section class="mix">
+    <label class="slider">Original audio <span id="originalVal"></span>
+      <input id="originalVolume" type="range" min="0" max="1" step="0.05">
+    </label>
+    <label class="slider">Translated voice <span id="translatedVal"></span>
+      <input id="translatedVolume" type="range" min="0" max="1" step="0.05">
+    </label>
+    <label class="check"><input id="duck" type="checkbox"> Lower original while translation speaks</label>
+    <label class="check"><input id="overlay" type="checkbox"> Show subtitles on the page</label>
+  </section>
+
+  <section class="captions">
+    <div class="captions-head">
+      <h2>Live subtitles</h2>
+      <span id="stats"></span>
+    </div>
+    <ol id="captions"><li class="empty">Subtitles appear here once translation starts.</li></ol>
+  </section>
+
+  <details>
+    <summary>Advanced</summary>
+    <label>Local service URL
+      <input id="serverUrl" type="text" spellcheck="false">
+    </label>
+    <button id="check" class="small">Check service</button>
+    <span id="health" class="health"></span>
+  </details>
+
+  <footer>🔒 Only you hear the translation. Wear headphones so the other person does not hear it through your mic. Audio stays on this computer.</footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
